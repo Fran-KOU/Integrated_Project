@@ -1,0 +1,402 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Correo Interno Corporativo - Interfaz Gráfica</title>
+  <style>
+    :root {
+      --bg-page: #F3F4F6;
+      --bg-card: #FFFFFF;
+      --text-main: #111827;
+      --text-muted: #374151;
+      --primary: #1D4ED8;
+      --primary-hover: #1E40AF;
+      --danger: #B91C1C;
+      --danger-hover: #991B1B;
+      --secondary: #374151;
+      --border: #9CA3AF;
+      --focus-ring: #D97706;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.5;
+      background-color: var(--bg-page);
+      color: var(--text-main);
+    }
+
+    /* Indicador de foco altamente visible para navegación 100% con teclado */
+    a:focus-visible, button:focus-visible, input:focus-visible, textarea:focus-visible {
+      outline: 3px solid var(--focus-ring);
+      outline-offset: 2px;
+    }
+
+    header {
+      background-color: #111827;
+      color: #FFFFFF;
+      padding: 1rem 1.5rem;
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    header h1 {
+      margin: 0;
+      font-size: 1.25rem;
+    }
+
+    .user-bar {
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      font-size: 0.95rem;
+    }
+
+    main {
+      max-width: 920px;
+      margin: 1.5rem auto;
+      padding: 0 1rem;
+    }
+
+    .card {
+      background: var(--bg-card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 1.5rem;
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+    }
+
+    nav.menu-principal {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 0.6rem 1.1rem;
+      font-size: 1rem;
+      font-weight: 600;
+      text-decoration: none;
+      border-radius: 4px;
+      border: 2px solid transparent;
+      cursor: pointer;
+      text-align: center;
+    }
+
+    .btn-primary {
+      background-color: var(--primary);
+      color: #FFFFFF;
+    }
+    .btn-primary:hover { background-color: var(--primary-hover); }
+
+    .btn-secondary {
+      background-color: #FFFFFF;
+      color: var(--text-main);
+      border-color: var(--secondary);
+    }
+    .btn-secondary:hover { background-color: #E5E7EB; }
+
+    .btn-danger {
+      background-color: var(--danger);
+      color: #FFFFFF;
+    }
+    .btn-danger:hover { background-color: var(--danger-hover); }
+
+    .btn-active {
+      background-color: #111827;
+      color: #FFFFFF;
+      border-color: #111827;
+    }
+
+    .alert {
+      padding: 0.9rem 1rem;
+      border-radius: 4px;
+      margin-bottom: 1.25rem;
+      font-weight: 600;
+      border-left: 6px solid;
+    }
+
+    .alert-error {
+      background-color: #FEF2F2;
+      color: #7F1D1D;
+      border-color: #B91C1C;
+    }
+
+    .alert-success {
+      background-color: #ECFDF5;
+      color: #064E3B;
+      border-color: #047857;
+    }
+
+    .form-group {
+      margin-bottom: 1rem;
+    }
+
+    label {
+      display: block;
+      font-weight: 700;
+      margin-bottom: 0.35rem;
+      color: var(--text-main);
+    }
+
+    input[type="email"], input[type="password"], input[type="text"], textarea {
+      width: 100%;
+      padding: 0.65rem;
+      font-size: 1rem;
+      color: var(--text-main);
+      background-color: #FFFFFF;
+      border: 2px solid var(--border);
+      border-radius: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 0.75rem;
+    }
+
+    th, td {
+      padding: 0.75rem;
+      text-align: left;
+      border-bottom: 1px solid #D1D5DB;
+    }
+
+    th {
+      background-color: #E5E7EB;
+      font-weight: 700;
+    }
+
+    .actions-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+    }
+
+    .meta-footer {
+      margin-top: 1.5rem;
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>Correo Interno Corporativo</h1>
+    {{if .Autenticado}}
+    <div class="user-bar">
+      <span>Usuario: <strong>{{.Usuario}}</strong> ({{.Rol}})</span>
+      <form method="POST" action="/logout" style="margin:0;">
+        <button type="submit" class="btn btn-danger">Cerrar sesión</button>
+      </form>
+    </div>
+    {{end}}
+  </header>
+
+  <main>
+    {{if .MensajeError}}
+    <div class="alert alert-error" role="alert" aria-live="assertive">
+      [ERROR] {{.MensajeError}}
+    </div>
+    {{end}}
+
+    {{if .MensajeExito}}
+    <div class="alert alert-success" role="status" aria-live="polite">
+      [ÉXITO] {{.MensajeExito}}
+    </div>
+    {{end}}
+
+    {{if .Autenticado}}
+      {{if ne .Rol "administrador"}}
+      <nav class="menu-principal" aria-label="Navegación principal">
+        <a href="/bandeja" class="btn {{if eq .Vista "bandeja"}}btn-active{{else}}btn-secondary{{end}}">Bandeja de entrada</a>
+        <a href="/nuevo" class="btn {{if eq .Vista "nuevo"}}btn-active{{else}}btn-secondary{{end}}">Nuevo mensaje</a>
+        <a href="/enviados" class="btn {{if eq .Vista "enviados"}}btn-active{{else}}btn-secondary{{end}}">Mensajes enviados</a>
+      </nav>
+      {{end}}
+    {{end}}
+
+    {{if eq .Vista "login"}}
+    <section class="card" aria-labelledby="titulo-login">
+      <h2 id="titulo-login">Inicio de sesión</h2>
+      <p>Ingrese sus credenciales institucionales para acceder a su buzón.</p>
+      <form method="POST" action="/login">
+        <div class="form-group">
+          <label for="campo-correo">Correo electrónico</label>
+          <input id="campo-correo" name="correo" type="email" required autofocus
+                 placeholder="ejemplo: empleado1@empresa.ec" value="{{.BorradorPara}}">
+        </div>
+        <div class="form-group">
+          <label for="campo-contrasena">Contraseña</label>
+          <input id="campo-contrasena" name="contrasena" type="password" required
+                 placeholder="Ingrese su contraseña">
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Iniciar sesión</button>
+        </div>
+      </form>
+    </section>
+    {{end}}
+
+    {{if eq .Vista "bandeja"}}
+    <section class="card" aria-labelledby="titulo-bandeja">
+      <h2 id="titulo-bandeja">Bandeja de entrada ({{len .Mensajes}})</h2>
+      {{if .Mensajes}}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Remitente</th>
+            <th scope="col">Asunto</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Mensajes}}
+          <tr>
+            <td>{{.Remitente}}</td>
+            <td>{{.Asunto}}</td>
+            <td>{{.FechaEnvio.Local.Format "02/01/2006 15:04"}}</td>
+            <td>
+              <a href="/mensaje?id={{.ID}}&origen=bandeja" class="btn btn-primary">Abrir</a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+      {{else}}
+      <p>No tiene mensajes recibidos en su bandeja de entrada.</p>
+      {{end}}
+    </section>
+    {{end}}
+
+    {{if eq .Vista "enviados"}}
+    <section class="card" aria-labelledby="titulo-enviados">
+      <h2 id="titulo-enviados">Mensajes enviados ({{len .Mensajes}})</h2>
+      {{if .Mensajes}}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Destinatario</th>
+            <th scope="col">Asunto</th>
+            <th scope="col">Fecha</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .Mensajes}}
+          <tr>
+            <td>{{.Destinatario}}</td>
+            <td>{{.Asunto}}</td>
+            <td>{{.FechaEnvio.Local.Format "02/01/2006 15:04"}}</td>
+            <td>
+              <a href="/mensaje?id={{.ID}}&origen=enviados" class="btn btn-primary">Abrir</a>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+      {{else}}
+      <p>Aún no ha enviado mensajes.</p>
+      {{end}}
+    </section>
+    {{end}}
+
+    {{if eq .Vista "nuevo"}}
+    <section class="card" aria-labelledby="titulo-nuevo">
+      <h2 id="titulo-nuevo">Nuevo mensaje</h2>
+      <form method="POST" action="/enviar">
+        <div class="form-group">
+          <label for="campo-para">Destinatario (Para)</label>
+          <input id="campo-para" name="para" type="email" required autofocus
+                 placeholder="empleado2@empresa.ec" value="{{.BorradorPara}}">
+        </div>
+        <div class="form-group">
+          <label for="campo-asunto">Asunto</label>
+          <input id="campo-asunto" name="asunto" type="text" maxlength="150" required
+                 placeholder="Escriba el asunto del correo" value="{{.BorradorAsunto}}">
+        </div>
+        <div class="form-group">
+          <label for="campo-cuerpo">Cuerpo del mensaje</label>
+          <textarea id="campo-cuerpo" name="cuerpo" rows="6" required
+                    placeholder="Escriba aquí el contenido del mensaje...">{{.BorradorCuerpo}}</textarea>
+        </div>
+        <div class="actions-row">
+          <button type="submit" class="btn btn-primary">Enviar</button>
+          <a href="/bandeja" class="btn btn-secondary">Volver</a>
+        </div>
+      </form>
+    </section>
+    {{end}}
+
+    {{if eq .Vista "leer"}}
+    <section class="card" aria-labelledby="titulo-leer">
+      <h2 id="titulo-leer">Detalle del mensaje</h2>
+      {{if .MensajeDetalle}}
+      <p><strong>De:</strong> {{.MensajeDetalle.Remitente}}</p>
+      <p><strong>Para:</strong> {{.MensajeDetalle.Destinatario}}</p>
+      <p><strong>Fecha:</strong> {{.MensajeDetalle.FechaEnvio.Local.Format "02/01/2006 15:04"}}</p>
+      <p><strong>Asunto:</strong> {{.MensajeDetalle.Asunto}}</p>
+      <hr>
+      <div style="white-space: pre-wrap; padding: 0.75rem 0;">{{.MensajeDetalle.Cuerpo}}</div>
+      <hr>
+      <div class="actions-row">
+        <form method="POST" action="/mensaje/eliminar" style="margin:0;"
+              onsubmit="return confirm('¿Desea eliminar este mensaje? Esta acción no se puede deshacer.');">
+          <input type="hidden" name="id" value="{{.MensajeDetalle.ID}}">
+          <button type="submit" class="btn btn-danger">Eliminar mensaje</button>
+        </form>
+        <a href="/{{.OrigenDetalle}}" class="btn btn-secondary">Volver</a>
+      </div>
+      {{end}}
+    </section>
+    {{end}}
+
+    {{if eq .Vista "admin"}}
+    <section class="card" aria-labelledby="titulo-admin">
+      <h2 id="titulo-admin">Panel del administrador: Cuentas bloqueadas</h2>
+      <p>Seleccione una cuenta bloqueada por intentos fallidos para restablecer su acceso.</p>
+      {{if .CuentasBloqueadas}}
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Cuenta bloqueada</th>
+            <th scope="col">Acción</th>
+          </tr>
+        </thead>
+        <tbody>
+          {{range .CuentasBloqueadas}}
+          <tr>
+            <td>{{.}}</td>
+            <td>
+              <form method="POST" action="/admin/desbloquear" style="margin:0;">
+                <input type="hidden" name="cuenta" value="{{.}}">
+                <button type="submit" class="btn btn-primary">Desbloquear cuenta</button>
+              </form>
+            </td>
+          </tr>
+          {{end}}
+        </tbody>
+      </table>
+      {{else}}
+      <p>No existen cuentas bloqueadas actualmente.</p>
+      {{end}}
+    </section>
+    {{end}}
+
+    <footer class="meta-footer">
+      Servidor de Correos: {{.URLServidor}} | Servicio de Autenticación: {{.URLAuth}}
+    </footer>
+  </main>
+</body>
+</html>
