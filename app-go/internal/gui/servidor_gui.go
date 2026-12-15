@@ -111,7 +111,7 @@ func (iw *InterfazWeb) handleLogin(w http.ResponseWriter, r *http.Request) {
 		iw.renderizar(w, datosVista{
 			Vista:        "login",
 			BorradorPara: correo,
-			MensajeError: "Dato inválido: ingrese un correo electrónico válido (ejemplo: empleado1@empresa.ec).",
+			MensajeError: "Dato inválido: ingrese un correo electrónico válido.",
 		})
 		return
 	}
